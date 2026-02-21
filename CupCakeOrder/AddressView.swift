@@ -17,11 +17,15 @@ struct AddressView: View {
                 TextField("Zip Code", text: $order.zipCode)
                 TextField("State", text: $order.state)
             }
-            
-            NavigationLink("Checkout"){
-                Checkout()
+            Section{
+                NavigationLink("Checkout"){
+                    Checkout(order: order)
+                    
+                }
+                .disabled(order.checkOutDisabled == false)
             }
-        
+            .navigationTitle("Delivery Details")
+            .navigationBarTitleDisplayMode( .inline)
         }
     }
     
