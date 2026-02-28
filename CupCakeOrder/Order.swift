@@ -8,6 +8,18 @@ import Foundation
 
 @Observable
 class Order: Codable {
+    enum CodingKeys: String, CodingKey {
+        case _type = "type"
+        case _quantity = "quantity"
+        case _specialRequest = "special_request"
+        case _sprinkles = "sprinkles"
+        case _whippedCream = "whipped_cream"
+        case _toppings = "toppings"
+        case _houseNumber = "house_number"
+        case _city = "city"
+        case _state = "state"
+        case _zipCode = "zip_code"
+    }
     static let types = ["Chocolate", "Vanilla", "Strawberry", "Blueberry", "Red Velvet"]
     
     var type = 0
